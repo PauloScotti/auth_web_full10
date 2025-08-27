@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { NavLink } from "react-router";
+import AuthLayout from "~/components/auth.layout";
+import InputLayout from "~/components/ImputLayout";
 import { register } from "~/services/auth.service";
 
 export default function LoginPage() {
@@ -10,11 +12,34 @@ export default function LoginPage() {
     const [message, setMessage] = useState('')
     const [showMessage, setShowMessage] = useState(false)
 
+    const registerForm = {
+        title: "Cadastro",
+        fields: [
+            {
+                label: "Nome",
+                type: "text",
+                onChange: (value: string) => setName(value)
+            },
+            {
+                label: "Usuário",
+                type: "text",
+                onChange: (value: string) => setUsername(value)
+            },
+            {
+                label: "Senha",
+                type: "password",
+                onChange: (value: string) => setPassword(value)
+            },
+            {
+                label: "Confirmar Senha",
+                type: "password",
+                onChange: (value: string) => setConfirmPassword(value)
+            },
+        ],
+    }
+
     async function signUp() {
-        console.log('Tentativa de cadastro:')
-        console.log(`Nome: ${name}, Usuário: ${username}, Senha: ${password}`)
         if (name === "" || name.length < 3) {
-            console.log('Por favor, preencha o campo Nome.')
             setMessage('Por favor, preencha o campo Nome.')
             setShowMessage(true)
         } else if (username === "" || username.length < 3) {
@@ -44,37 +69,16 @@ export default function LoginPage() {
     }
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-800 text-white">
-            <div className="flex flex-col items-center justify-center gap-8 rounded-2xl w-full h-full max-w-xl border-b border-r p-6 bg-gray-950">
-                <div className="text-2xl font-bold">Página de Cadastro</div>
-                <div className="flex gap-2 flex-col w-full">
-                    <label htmlFor="name">Nome:</label>
-                    <input className="bg-gray-800 text-white border border-gray-600 rounded p-2" type="text" id="name" onChange={(e) => setName(e.target.value)} />
-                </div>
-                <div className="flex gap-2 flex-col w-full">
-                    <label htmlFor="username">Usuário:</label>
-                    <input className="bg-gray-800 text-white border border-gray-600 rounded p-2" type="text" id="username" onChange={(e) => setUsername(e.target.value)} />
-                </div>
-                <div className="flex gap-2 flex-col w-full">
-                    <label htmlFor="password">Senha:</label>
-                    <input className="bg-gray-800 text-white border border-gray-600 rounded p-2" type="password" id="password" onChange={(e) => setPassword(e.target.value)} />
-                </div>
-                <div className="flex gap-2 flex-col w-full">
-                    <label htmlFor="confirm-password">Confirmar Senha:</label>
-                    <input className="bg-gray-800 text-white border border-gray-600 rounded p-2" type="password" id="confirm-password" onChange={(e) => setConfirmPassword(e.target.value)} />
-                </div>
-                <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded cursor-pointer w-30" onClick={signUp}>
-                    Entrar
-                </button>
-                <NavLink to="/" className="text-blue-500 hover:underline">
-                    Já possui uma conta? Faça login
-                </NavLink>
-            </div>
-            {showMessage && (
-                <div className="absolute top-4 right-4 p-4 rounded-2xl border text-center bg-green-500 text-white border-gray-600">
-                    {message}
-                </div>
-            )}
-        </div>
+        <AuthLayout
+            dataForm={registerForm}
+            showMessage={showMessage}
+            message={message}
+            messageType='success'
+            route="/"
+            navigationMessage="Já possui uma conta? Acesse"
+            title="Página de Cadastro"
+            action={signUp}
+            actionTitle="Cadastrar"
+        />
     )
 }

@@ -17,10 +17,12 @@ export async function login(username: string, password: string) {
 }
 
 export async function register(name: string, username: string, password: string) {
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
     const response = await fetch(`${BASE_URL}/users`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
+            'Authorization': `Bearer ${user.token}`
         },
         body: JSON.stringify({ name, username, password }),
     });
