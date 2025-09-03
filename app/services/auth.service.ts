@@ -33,3 +33,21 @@ export async function register(name: string, username: string, password: string)
 
     return response.json();
 }
+
+export async function updateUser(id: number, name: string, roles: { id: number; name: string }[]) {
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    const response = await fetch(`${BASE_URL}/users/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${user.token}`
+        },
+        body: JSON.stringify({ name, roles }),
+    });
+
+    if (!response.ok) {
+        throw new Error('Update failed');
+    }
+
+    return response.json();
+}

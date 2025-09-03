@@ -7,6 +7,7 @@ type Props = {
             type: string;
             label: string;
             value: string;
+            values?: string[];
             onChange: (value: string) => void;
         }>;
     };

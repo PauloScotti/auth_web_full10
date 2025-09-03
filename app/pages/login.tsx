@@ -18,11 +18,13 @@ export default function LoginPage() {
             {
                 label: "Usuário",
                 type: "text",
+                value: formData.username,
                 onChange: (value: string) => setFormData({ ...formData, username: value })
             },
             {
                 label: "Senha",
                 type: "password",
+                value: formData.password,
                 onChange: (value: string) => setFormData({ ...formData, password: value })
             }
         ],
@@ -57,8 +59,8 @@ export default function LoginPage() {
             showMessage={showMessage}
             message={message}
             messageType={messageType}
-            route="/register"
-            navigationMessage="Não possui uma conta? Cadastre-se"
+            route="/users"
+            navigationMessage="Acesse a lista de usuários"
             title="Página de Acesso"
             action={signIn}
             actionTitle="Entrar"

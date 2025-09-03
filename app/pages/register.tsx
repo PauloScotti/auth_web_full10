@@ -1,7 +1,5 @@
 import { useState } from "react";
-import { NavLink } from "react-router";
 import AuthLayout from "~/components/auth.layout";
-import InputLayout from "~/components/ImputLayout";
 import { register } from "~/services/auth.service";
 
 export default function LoginPage() {
@@ -18,21 +16,25 @@ export default function LoginPage() {
             {
                 label: "Nome",
                 type: "text",
+                value: name,
                 onChange: (value: string) => setName(value)
             },
             {
                 label: "Usuário",
                 type: "text",
+                value: username,
                 onChange: (value: string) => setUsername(value)
             },
             {
                 label: "Senha",
                 type: "password",
+                value: password,
                 onChange: (value: string) => setPassword(value)
             },
             {
                 label: "Confirmar Senha",
                 type: "password",
+                value: confirmPassword,
                 onChange: (value: string) => setConfirmPassword(value)
             },
         ],
@@ -42,16 +44,19 @@ export default function LoginPage() {
         if (name === "" || name.length < 3) {
             setMessage('Por favor, preencha o campo Nome.')
             setShowMessage(true)
+            return;
         } else if (username === "" || username.length < 3) {
             setMessage('Por favor, preencha o campo Usuário.')
             setShowMessage(true)
+            return;
         } else if (password === "" || password.length < 6) {
-            console.log(password.length)
             setMessage('A senha precisa ter pelo menos 6 caracteres.')
             setShowMessage(true)
+            return;
         } else if (confirmPassword === "" || confirmPassword !== password) {
             setMessage('Por favor, as senhas não conferem.')
             setShowMessage(true)
+            return;
         }
 
         try {
